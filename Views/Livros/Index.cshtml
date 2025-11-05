@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Biblioteca.Models.Livro>
+
+<h2>Lista de Livros</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Novo Livro</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Ano</th>
+            <th>Estoque</th>
+            <th>Categoria</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var livro in Model)
+        {
+            <tr>
+                <td>@livro.Titulo</td>
+                <td>@livro.Autor</td>
+                <td>@livro.AnoPublicacao</td>
+                <td>@livro.Estoque</td>
+                <td>@livro.Categoria?.Nome</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@livro.Id">Editar</a> |
+                    <a asp-action="Delete" asp-route-id="@livro.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
